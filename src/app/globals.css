@@ -2,8 +2,50 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* iPhone Safari zooms into inputs smaller than 16px, so phones use 16px. */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 14px;
+  }
+}
+
+/* Remove the 300ms tap delay on older phones. */
+button,
+a,
+label,
+summary {
+  touch-action: manipulation;
+}
+
+/* Bigger tap targets on touch screens. */
+@media (pointer: coarse) {
+  button {
+    min-height: 44px;
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+  }
 }

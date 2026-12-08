@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
@@ -10,6 +10,12 @@ export const metadata: Metadata = {
     "An AI-powered learning companion for nursing students. Learn. Understand. Practise. Excel.",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#1e3a8a",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -18,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-slate-50 text-slate-800 antialiased">
-        <div className="flex min-h-screen flex-col md:flex-row">
+        <div className="flex min-h-dvh flex-col md:flex-row">
           <Suspense
             fallback={<div className="h-12 bg-blue-900 md:h-screen md:w-64 md:shrink-0" />}
           >
