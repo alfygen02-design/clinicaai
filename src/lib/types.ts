@@ -14,7 +14,7 @@ export type ExtractedQuestion = {
 
 export type ExtractionResult = {
   fileName: string;
-  fileType: "pdf" | "docx";
+  fileType: "pdf" | "docx" | "image";
   pageCount: number | null;
   rawText: string;
   questions: ExtractedQuestion[];

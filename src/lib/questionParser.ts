@@ -118,6 +118,9 @@ export function getQuestionWarnings(q: ExtractedQuestion): string[] {
   if (/\uFFFD/.test(q.text) || q.options.some((o) => /\uFFFD/.test(o.text))) {
     warnings.push("Some characters could not be read. Please correct them.");
   }
+  if (q.text.includes("[UNREADABLE]") || q.options.some((o) => o.text.includes("[UNREADABLE]"))) {
+    warnings.push("Part of this question could not be read from the photo. Please type the missing words.");
+  }
   if (q.options.length === 1) {
     warnings.push("Only one answer option was found. Please check the options.");
   }
