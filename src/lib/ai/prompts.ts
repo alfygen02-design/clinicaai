@@ -67,6 +67,7 @@ export function buildSystemPrompt(
   lines.push(LENGTH_TEXT[settings.length]);
   lines.push(LANGUAGE_TEXT[settings.language]);
   lines.push(CITATION_TEXT[settings.citationStyle]);
+  lines.push("In follow-up questions, build on the earlier conversation instead of repeating it. When asked for practice questions, give the questions first and keep the answers back until the student asks for them.");
   if (settings.subject) {
     lines.push(`The student is currently studying this subject: ${settings.subject}.`);
   }
